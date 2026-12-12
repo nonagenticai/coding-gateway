@@ -25,7 +25,7 @@ class TestSetupMetrics:
         assert telemetry.setup_metrics(None) is None
 
     def test_endpoint_returns_provider(self):
-        provider = telemetry.setup_metrics("http://alloy-gateway.alloy.svc.cluster.local:4318")
+        provider = telemetry.setup_metrics("http://otel-collector:4318")
         try:
             assert isinstance(provider, MeterProvider)
         finally:

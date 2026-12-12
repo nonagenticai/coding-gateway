@@ -139,7 +139,7 @@ path so it does not become the template; it does not gate the production rollout
 
 **Duplicated backend selection.** `ContainerManager.execute_command` and
 `container_exec.py` select backends with *different precedence*:
-`container_exec.py:447` tests for `.svc.cluster.local` first, while
+`container_exec.py:447` tests for the cluster's internal service DNS suffix first, while
 `container_manager.py:456` reaches for Kubernetes only when Docker is unavailable.
 Building new operations on this layer would preserve backend-dependent behavior. (An
 earlier draft of this document claimed the Docker fallback invoked `exec_run` twice.
