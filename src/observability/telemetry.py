@@ -3,7 +3,7 @@
 The gateway pushes OTLP metrics to the in-cluster ``alloy-gateway`` (an ambient,
 non-hostNetwork Alloy Deployment that converts OTLP → Prometheus ``remote_write``).
 The push target is ``settings.otel_endpoint`` (e.g.
-``http://alloy-gateway.alloy.svc.cluster.local:4318``); the HTTP metrics path is
+``http://otel-collector:4318``); the HTTP metrics path is
 ``{otel_endpoint}/v1/metrics``.
 
 Scope is metrics only. We deliberately do **not** wire a ``TracerProvider`` at
