@@ -36,11 +36,14 @@ dependencies = [
     # beyond a dependency bump. Raise the ceiling when that refactor lands.
     "kubernetes>=31.0.0,<38",
     # OpenTelemetry
-    "opentelemetry-api>=1.45.1",  # CVE-2026-114603 fixed in 1.45.1 (#101)
-    "opentelemetry-sdk>=1.24.0",
-    "opentelemetry-exporter-otlp-proto-http>=1.24.0",
-    "opentelemetry-instrumentation-fastapi>=0.53b1",
-    "opentelemetry-instrumentation-httpx>=0.53b1",
+    # Upper bounds mirror logfire-sdk (via pydantic-ai[logfire]): it caps opentelemetry-*
+    # <1.46 and instrumentation/exporter <0.67b0, so 1.46.1 cannot resolve. Without the
+    # bounds Dependabot proposes the unresolvable upgrade and the job errors (measured 2026-12-15).
+    "opentelemetry-api>=1.45.1,<1.46",  # CVE-2026-114603 fixed in 1.45.1 (#101)
+    "opentelemetry-sdk>=1.24.0,<1.46",
+    "opentelemetry-exporter-otlp-proto-http>=1.24.0,<1.46",
+    "opentelemetry-instrumentation-fastapi>=0.53b1,<0.67b0",
+    "opentelemetry-instrumentation-httpx>=0.53b1,<0.67b0",
     # System metrics (CPU, memory, disk, network)
     "psutil>=7.0.0",
     # Security floor: pin pyasn1 ≥ 0.6.4 for PYSEC-2026-3455/3456/3457.
